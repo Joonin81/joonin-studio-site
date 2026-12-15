@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>무림 도장 깨기 (Dojang Break) – 횡스크롤 무협 오토배틀러 RPG | Joonin Studio</title>
-  <meta name="description" content="동료를 모아 성 안으로 들어가라! 무림 제자들을 영입하고 무공·신법·비기·절기·신통을 조합해 48개 도장과 200층 무한던전을 돌파하는 횡스크롤 무협 오토배틀러 RPG.">
+  <title>Dojang Break – Martial Arts Auto-Battler RPG</title>
+  <meta name="description" content="Recruit martial arts disciples, combine five skill disciplines, and conquer 48 dojangs and a 200-floor endless dungeon.">
   <link rel="icon" type="image/png" href="/dojang-break/assets/icon_512.png">
   <style>
     :root {
@@ -32,10 +32,29 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    header a { text-decoration: none; font-weight: 700; color: var(--paper); }
-    nav a { margin-left: 16px; font-weight: 500; color: var(--muted); font-size: 14px; }
+    header a.brand { text-decoration: none; font-weight: 700; color: var(--paper); }
+    .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    nav a { margin-left: 12px; font-weight: 500; color: var(--muted); font-size: 14px; text-decoration: none; }
     nav a:hover { color: var(--gold); }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .lang-switch button.active {
+      background: var(--gold);
+      color: #101620;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
@@ -120,120 +139,227 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
   </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var q = params.get('lang');
+      var saved = localStorage.getItem('joonin_lang');
+      var lang = (q === 'ko' || q === 'en') ? q : (saved === 'ko' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en');
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a href="/">Joonin Studio</a>
-      <nav>
-        <a href="#features">게임 소개</a>
-        <a href="#guide">공략 가이드</a>
-        <a href="#compare">정식판·체험판</a>
-        <a href="/dojang-break/privacy/">개인정보처리방침</a>
-      </nav>
+      <a class="brand" href="/">
+        <span data-lang="en">Joonin Studio</span>
+        <span data-lang="ko">주닌 스튜디오</span>
+      </a>
+      <div class="header-right">
+        <nav data-lang="en">
+          <a href="#features-en">Features</a>
+          <a href="#guide-en">Guide</a>
+          <a href="#compare-en">Editions</a>
+          <a href="/dojang-break/privacy/">Privacy Policy</a>
+        </nav>
+        <nav data-lang="ko">
+          <a href="#features-ko">게임 소개</a>
+          <a href="#guide-ko">공략 가이드</a>
+          <a href="#compare-ko">정식판·체험판</a>
+          <a href="/dojang-break/privacy/">개인정보처리방침</a>
+        </nav>
+        <div class="lang-switch">
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-ko" onclick="setLang('ko')">한국어</button>
+        </div>
+      </div>
     </header>
 
-    <div class="hero">
-      <img class="hero-banner" src="/dojang-break/assets/feature_1024x500.png" alt="무림 도장 깨기 대표 이미지">
-      <div class="hero-body">
-        <img class="app-icon" src="/dojang-break/assets/icon_512.png" alt="무림 도장 깨기 아이콘">
-        <div class="hero-info">
-          <h1>무림 도장 깨기 (Dojang Break)</h1>
-          <p>동료를 모아 성 안으로 들어가라! 개성 넘치는 무림 제자들과 5대 무공 계통을 조합해 싸우는 횡스크롤 무협 오토배틀러 RPG.</p>
-          <div class="cta-row">
-            <a class="btn btn-paid" href="https://play.google.com/store/apps/details?id=com.dojangbreak.game" target="_blank" rel="noopener">Google Play 정식판 ($4.99)</a>
-            <a class="btn btn-demo" href="https://play.google.com/store/apps/details?id=com.dojangbreak.game.demo" target="_blank" rel="noopener">무료 체험판 다운로드</a>
+    <div data-lang="en">
+      <div class="hero">
+        <img class="hero-banner" src="/dojang-break/assets/feature_1024x500.png" alt="Dojang Break Banner">
+        <div class="hero-body">
+          <img class="app-icon" src="/dojang-break/assets/icon_512.png" alt="Dojang Break Icon">
+          <div class="hero-info">
+            <h1>Dojang Break</h1>
+            <p>Gather your disciples and storm the stronghold! A side-scrolling martial arts auto-battler RPG with 5 skill disciplines and 48 dojangs.</p>
+            <div class="cta-row">
+              <a class="btn btn-paid" href="https://play.google.com/store/apps/details?id=com.dojangbreak.game" target="_blank" rel="noopener">Google Play Full ($4.99)</a>
+              <a class="btn btn-demo" href="https://play.google.com/store/apps/details?id=com.dojangbreak.game.demo" target="_blank" rel="noopener">Download Free Demo</a>
+            </div>
           </div>
         </div>
       </div>
+
+      <section>
+        <h2>Screenshots</h2>
+        <div class="shots">
+          <img src="/dojang-break/assets/shot_1.png" alt="Combat screen 1">
+          <img src="/dojang-break/assets/shot_2.png" alt="Combat screen 2">
+          <img src="/dojang-break/assets/shot_3.png" alt="Hub and disciple management">
+          <img src="/dojang-break/assets/shot_4.png" alt="Expedition and boss battle">
+        </div>
+      </section>
+
+      <section id="features-en">
+        <h2>Key Features</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>48 Dojangs &amp; Signboard Breaking</strong>
+            Battle through 48 martial arts halls from early sects to the Demon Castle and shatter each guardian's signboard.
+          </div>
+          <div class="box">
+            <strong>5 Skill Disciplines</strong>
+            Combine Martial Arts, Footwork, Secret Arts, Ultimate Techniques, and Divine Powers to build your ideal squad synergy.
+          </div>
+          <div class="box">
+            <strong>200-Floor Endless Dungeon &amp; Warfronts</strong>
+            Push through 200 escalating dungeon floors and large-scale army clashes between Kingdom and Demon forces.
+          </div>
+          <div class="box">
+            <strong>Offline Single-Player, No Ads</strong>
+            Pure progression and team-building with zero forced ads and zero pay-to-win microtransactions.
+          </div>
+        </div>
+      </section>
+
+      <section id="guide-en">
+        <h2>Beginner Strategy Guide</h2>
+        <h3>1. Squad Composition</h3>
+        <ul>
+          <li>Pair a durable frontline tank with ranged or anti-air disciples so flying enemies never stall your run.</li>
+          <li>Check the pre-expedition air warning before entering stages with aerial foes.</li>
+        </ul>
+        <h3>2. Boss Weaknesses &amp; Progression</h3>
+        <ul>
+          <li>Inspect each guardian's weak martial art on the boss card and equip matching skills before departing.</li>
+          <li>Breaking signboards increases your hub tribute income, speeding up disciple training and gear upgrades.</li>
+        </ul>
+      </section>
+
+      <section id="compare-en">
+        <h2>Full Version vs. Free Demo</h2>
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Free Demo</th><th>Full Version ($4.99)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Expedition Dojangs</td><td>First 5 Dojangs</td><td>All 48 Dojangs</td></tr>
+            <tr><td>Endless Dungeon</td><td>Up to Floor 5</td><td>Up to Floor 200</td></tr>
+            <tr><td>Large-Scale Warfronts</td><td>Locked</td><td>Fully Unlocked</td></tr>
+            <tr><td>Ads / In-App Purchases</td><td>None</td><td>None (One-time purchase)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <div>&copy; Joonin Studio &middot; Contact: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></div>
+        <div><a href="/dojang-break/privacy/">Privacy Policy</a></div>
+      </footer>
     </div>
 
-    <section>
-      <h2>게임 스크린샷</h2>
-      <div class="shots">
-        <img src="/dojang-break/assets/shot_1.png" alt="무림 도장 깨기 전투 화면 1">
-        <img src="/dojang-break/assets/shot_2.png" alt="무림 도장 깨기 전투 화면 2">
-        <img src="/dojang-break/assets/shot_3.png" alt="무림 도장 깨기 거점 및 제자 관리">
-        <img src="/dojang-break/assets/shot_4.png" alt="무림 도장 깨기 원정 및 보스 전투">
-      </div>
-    </section>
-
-    <section id="features">
-      <h2>게임 소개 및 핵심 특징</h2>
-      <div class="grid-2">
-        <div class="box">
-          <strong>48개 도장 원정 &amp; 현판 격파</strong>
-          초반 문파부터 소림·마교 본산까지 48개 도장을 차례로 돌파하고 수호자를 쓰러뜨려 현판을 깨세요.
-        </div>
-        <div class="box">
-          <strong>5가지 무공 성장 축</strong>
-          기본 평타·연타 콤보를 강화하는 무공, 전장을 누비는 신법, 비기·절기·신통까지 제자별 시너지를 완성할 수 있습니다.
-        </div>
-        <div class="box">
-          <strong>무한던전 200층 &amp; 대규모 전장</strong>
-          층마다 강해지는 적을 상대하는 무한던전 200층과, 왕국군·마왕군이 격돌하는 대규모 전장 콘텐츠를 지원합니다.
-        </div>
-        <div class="box">
-          <strong>오프라인 싱글플레이 &amp; 광고 없음</strong>
-          불필요한 과금 유도나 강제 광고 없이, 수집과 조합의 재미에만 집중할 수 있는 패키지형 RPG입니다.
+    <div data-lang="ko">
+      <div class="hero">
+        <img class="hero-banner" src="/dojang-break/assets/feature_1024x500.png" alt="무림 도장 깨기 대표 이미지">
+        <div class="hero-body">
+          <img class="app-icon" src="/dojang-break/assets/icon_512.png" alt="무림 도장 깨기 아이콘">
+          <div class="hero-info">
+            <h1>무림 도장 깨기</h1>
+            <p>동료를 모아 성 안으로 들어가라! 개성 넘치는 무림 제자들과 5대 무공 계통을 조합해 싸우는 횡스크롤 무협 오토배틀러 RPG.</p>
+            <div class="cta-row">
+              <a class="btn btn-paid" href="https://play.google.com/store/apps/details?id=com.dojangbreak.game" target="_blank" rel="noopener">구글 플레이 정식판 ($4.99)</a>
+              <a class="btn btn-demo" href="https://play.google.com/store/apps/details?id=com.dojangbreak.game.demo" target="_blank" rel="noopener">무료 체험판 다운로드</a>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section id="guide">
-      <h2>초보자 공략 &amp; 플레이 가이드</h2>
-      <h3>1. 초반 출정단 편성 팁</h3>
-      <ul>
-        <li>전열에서 버텨주는 탱커(방패/권사 계열) 1명과 원거리·공중 견제가 가능한 제자(궁수/기공사/암살 계열)를 함께 배치하면 안정적입니다.</li>
-        <li>비행 몬스터가 등장하는 구역에서는 대공 공격이 가능한 원거리 제자가 없으면 전투가 길어지므로 출정 전 경고를 확인하세요.</li>
-      </ul>
-      <h3>2. 보스 약점과 장비 강화</h3>
-      <ul>
-        <li>각 도장 수호자(보스)는 취약한 무공 속성이 다릅니다. 출정 전 보스 카드에서 약점 무공을 확인하고 해당 비기·절기를 장착하면 빠르게 제압할 수 있습니다.</li>
-        <li>도장을 격파해 현판을 부수면 거점 봉공 수익이 늘어나 제자 육성과 장비 강화가 한결 수월해집니다.</li>
-      </ul>
-    </section>
+      <section>
+        <h2>게임 스크린샷</h2>
+        <div class="shots">
+          <img src="/dojang-break/assets/shot_1.png" alt="전투 화면 1">
+          <img src="/dojang-break/assets/shot_2.png" alt="전투 화면 2">
+          <img src="/dojang-break/assets/shot_3.png" alt="거점 및 제자 관리">
+          <img src="/dojang-break/assets/shot_4.png" alt="원정 및 보스 전투">
+        </div>
+      </section>
 
-    <section id="compare">
-      <h2>정식판 vs 무료 체험판 비교</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>항목</th>
-            <th>무료 체험판</th>
-            <th>정식판 ($4.99)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>원정 도장</td>
-            <td>초반 5개 도장</td>
-            <td>전체 48개 도장 + 현판 격파</td>
-          </tr>
-          <tr>
-            <td>무한던전</td>
-            <td>최대 5층</td>
-            <td>최대 200층</td>
-          </tr>
-          <tr>
-            <td>대규모 전장</td>
-            <td>잠금</td>
-            <td>전체 해금</td>
-          </tr>
-          <tr>
-            <td>광고 / 추가 결제</td>
-            <td>없음</td>
-            <td>없음 (1회 구매로 전체 이용)</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <section id="features-ko">
+        <h2>게임 소개 및 핵심 특징</h2>
+        <div class="grid-2">
+          <div class="box">
+            <strong>48개 도장 원정 &amp; 현판 격파</strong>
+            초반 문파부터 소림·마교 본산까지 48개 도장을 차례로 돌파하고 수호자를 쓰러뜨려 현판을 깨세요.
+          </div>
+          <div class="box">
+            <strong>5가지 무공 성장 축</strong>
+            무공·신법·비기·절기·신통까지 제자별 무공을 조합해 나만의 출정단 시너지를 완성할 수 있습니다.
+          </div>
+          <div class="box">
+            <strong>무한던전 200층 &amp; 대규모 전장</strong>
+            층마다 강해지는 적을 상대하는 무한던전 200층과 왕국군·마왕군이 격돌하는 대규모 전장을 지원합니다.
+          </div>
+          <div class="box">
+            <strong>오프라인 싱글플레이 &amp; 광고 없음</strong>
+            과금 유도나 강제 광고 없이, 수집과 조합의 재미에만 집중할 수 있는 패키지형 RPG입니다.
+          </div>
+        </div>
+      </section>
 
-    <footer>
-      <div>&copy; Joonin Studio · 문의: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></div>
-      <div><a href="/dojang-break/privacy/">개인정보처리방침</a></div>
-    </footer>
+      <section id="guide-ko">
+        <h2>초보자 공략 &amp; 플레이 가이드</h2>
+        <h3>1. 초반 출정단 편성 팁</h3>
+        <ul>
+          <li>전열 탱커 제자와 원거리·대공 공격이 가능한 제자를 함께 배치하면 안정적으로 돌파할 수 있습니다.</li>
+          <li>비행 적이 나오는 구역에서는 출정 전 대공 경고를 꼭 확인하세요.</li>
+        </ul>
+        <h3>2. 보스 약점과 장비 강화</h3>
+        <ul>
+          <li>보스 카드에서 수호자의 약점 무공을 확인하고 해당 비기·절기를 맞추면 빠르게 공략할 수 있습니다.</li>
+          <li>현판을 부술수록 거점 봉공 수익이 올라가 제자 육성과 장비 강화가 수월해집니다.</li>
+        </ul>
+      </section>
+
+      <section id="compare-ko">
+        <h2>정식판 vs 무료 체험판 비교</h2>
+        <table>
+          <thead>
+            <tr><th>항목</th><th>무료 체험판</th><th>정식판 ($4.99)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>원정 도장</td><td>초반 5개 도장</td><td>전체 48개 도장 + 현판 격파</td></tr>
+            <tr><td>무한던전</td><td>최대 5층</td><td>최대 200층</td></tr>
+            <tr><td>대규모 전장</td><td>잠금</td><td>전체 해금</td></tr>
+            <tr><td>광고 / 추가 결제</td><td>없음</td><td>없음 (1회 구매로 전체 이용)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <div>&copy; 주닌 스튜디오 &middot; 문의: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></div>
+        <div><a href="/dojang-break/privacy/">개인정보처리방침</a></div>
+      </footer>
+    </div>
   </div>
+
+  <script>
+    function setLang(lang) {
+      localStorage.setItem('joonin_lang', lang);
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang;
+      document.title = lang === 'ko'
+        ? '무림 도장 깨기 – 횡스크롤 무협 오토배틀러 RPG'
+        : 'Dojang Break – Martial Arts Auto-Battler RPG';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+    }
+    setLang(document.documentElement.getAttribute('data-active-lang') || 'en');
+  </script>
 </body>
 </html>
