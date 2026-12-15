@@ -3,31 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Joonin Studio – Indie Game Studio</title>
+  <title>Joonin Studio</title>
   <meta name="description" content="Joonin Studio is an independent game studio developing strategy, tower-defense, and RPG games for PC and mobile.">
   <link rel="stylesheet" href="/style.css">
+  <style>
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #333;
+      margin-left: 6px;
+    }
+    .lang-switch button.active {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+      font-weight: 600;
+    }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var q = params.get('lang');
+      var saved = localStorage.getItem('joonin_lang');
+      var lang = (q === 'ko' || q === 'en') ? q : (saved === 'ko' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en');
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
 </head>
 <body>
 <header>
   <a href="/">Joonin Studio</a>
+  <div class="lang-switch">
+    <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    <button type="button" id="btn-ko" onclick="setLang('ko')">한국어</button>
+  </div>
 </header>
 
-<img class="icon" src="/logo-128.png" alt="Joonin Studio Logo">
-<h1>Joonin Studio</h1>
-<p>Joonin Studio is an independent game studio developing strategy, tower-defense, and RPG games for PC and Android.</p>
+<div data-lang="en">
+  <img class="icon" src="/logo-128.png" alt="Joonin Studio Logo">
+  <h1>Joonin Studio</h1>
+  <p>Joonin Studio is an independent game studio developing strategy, tower-defense, and RPG games for PC and Android.</p>
+  <h2>Games</h2>
+  <ul>
+    <li><a href="/dojang-break/">Dojang Break</a> &ndash; a side-scrolling martial arts auto-battler RPG for Android (Full &amp; Free Demo).</li>
+    <li><a href="/allstar-legions2/">All Star Legions 2</a> &ndash; a co-op tower-defense strategy game for Windows (Steam and Epic Games Store).</li>
+  </ul>
+  <h2>Official Channels</h2>
+  <ul>
+    <li>YouTube: <a href="https://www.youtube.com/@JooninStudio" target="_blank" rel="noopener">youtube.com/@JooninStudio</a></li>
+    <li>Email: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></li>
+  </ul>
+  <footer>&copy; Joonin Studio</footer>
+</div>
 
-<h2>Games</h2>
-<ul>
-  <li><a href="/dojang-break/">Dojang Break (무림 도장 깨기)</a> &ndash; a side-scrolling martial arts auto-battler RPG for Android (Full &amp; Free Demo).</li>
-  <li><a href="/allstar-legions2/">All Star Legions 2</a> &ndash; a co-op tower-defense strategy game for Windows (Steam and Epic Games Store).</li>
-</ul>
+<div data-lang="ko">
+  <img class="icon" src="/logo-128.png" alt="주닌 스튜디오 로고">
+  <h1>주닌 스튜디오</h1>
+  <p>주닌 스튜디오는 PC와 모바일용 전략, 타워 디펜스, RPG 게임을 개발하는 인디 게임 스튜디오입니다.</p>
+  <h2>출시 및 개발 게임</h2>
+  <ul>
+    <li><a href="/dojang-break/">무림 도장 깨기</a> &ndash; 안드로이드용 횡스크롤 무협 오토배틀러 RPG (정식판 · 무료 체험판).</li>
+    <li><a href="/allstar-legions2/">올스타 리전즈 2</a> &ndash; PC(Steam · Epic Games Store) 협동 타워 디펜스 전략 게임.</li>
+  </ul>
+  <h2>공식 채널</h2>
+  <ul>
+    <li>유튜브: <a href="https://www.youtube.com/@JooninStudio" target="_blank" rel="noopener">youtube.com/@JooninStudio</a></li>
+    <li>문의: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></li>
+  </ul>
+  <footer>&copy; 주닌 스튜디오</footer>
+</div>
 
-<h2>Official Channels</h2>
-<ul>
-  <li>YouTube: <a href="https://www.youtube.com/@JooninStudio" target="_blank" rel="noopener">youtube.com/@JooninStudio</a></li>
-  <li>Email: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></li>
-</ul>
-
-<footer>&copy; Joonin Studio</footer>
+<script>
+  function setLang(lang) {
+    localStorage.setItem('joonin_lang', lang);
+    document.documentElement.setAttribute('data-active-lang', lang);
+    document.documentElement.lang = lang;
+    document.title = lang === 'ko' ? '주닌 스튜디오' : 'Joonin Studio';
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+  }
+  setLang(document.documentElement.getAttribute('data-active-lang') || 'en');
+</script>
 </body>
 </html>
