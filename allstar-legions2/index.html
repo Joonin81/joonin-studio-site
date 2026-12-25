@@ -1,13 +1,123 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Star Legions 2 - Joonin Studio</title><link rel="stylesheet" href="/style.css"></head><body>
-<header><a href="/">Joonin Studio</a></header>
-<img class="icon" src="/allstar-legions2/icon.png" alt="All Star Legions 2 icon" width="128" height="128">
-<h1>All Star Legions 2</h1>
-<p><strong>Publisher / developer:</strong> Joonin Studio<br><strong>Genre:</strong> Tower defense / real-time strategy, single-player and online co-op<br><strong>Platforms:</strong> Windows (Steam, Epic Games Store)</p>
-<h2>Overview</h2>
-<p>All Star Legions 2 is a tower-defense strategy game. You choose a race and a roster of units and heroes, place and upgrade them along the lanes of a map, and hold your castle against waves of enemies that come from one or more directions. Play the campaign and map challenges on your own, or team up with friends in online co-op for up to four players. The game is available in ten languages.</p>
-<h2>Online features</h2>
-<p>Co-op uses lobbies and peer-to-peer connections provided by Epic Online Services (Epic Games Store build) or Steam (Steam build). Inviting friends uses your platform friends list. See the privacy policy for exactly what data is involved.</p>
-<h2>Links</h2>
-<ul><li><a href="/allstar-legions2/privacy/">Privacy Policy</a></li><li>Support: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></li></ul>
-<footer>&copy; Joonin Studio</footer>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>All Star Legions 2 - Joonin Studio</title>
+  <meta name="description" content="All Star Legions 2 is a single-player and online co-op tower-defense strategy game for Windows by Joonin Studio.">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #333;
+      margin-left: 6px;
+    }
+    .lang-switch button.active {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+      font-weight: 600;
+    }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 8px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .btn-primary { background: #0a58ca; color: #fff; }
+    .btn-primary:hover { background: #084298; }
+    .btn-muted { background: #e9ecef; color: #555; border: 1px solid #ccc; cursor: default; pointer-events: none; }
+    [data-lang] { display: none; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="ko"] [data-lang="ko"] { display: block; }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var q = params.get('lang');
+      var saved = localStorage.getItem('joonin_lang');
+      var lang = (q === 'ko' || q === 'en') ? q : (saved === 'ko' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en');
+      document.documentElement.setAttribute('data-active-lang', lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+<header>
+  <a href="/">Joonin Studio</a>
+  <div class="lang-switch">
+    <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    <button type="button" id="btn-ko" onclick="setLang('ko')">한국어</button>
+  </div>
+</header>
+
+<div data-lang="en">
+  <img class="icon" src="/allstar-legions2/icon.png" alt="All Star Legions 2 icon" width="128" height="128">
+  <h1>All Star Legions 2</h1>
+  <p><strong>Publisher / developer:</strong> Joonin Studio<br>
+  <strong>Genre:</strong> Tower defense / real-time strategy, single-player and online co-op<br>
+  <strong>Platforms:</strong> Windows (Epic Games Store, Steam)<br>
+  <strong>Status:</strong> Early Access &ndash; Coming February 2, 2027 (USD 9.99)</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://store.epicgames.com/p/all-star-legions-2-4d8ded" target="_blank" rel="noopener">Wishlist on Epic Games Store</a>
+    <span class="btn btn-muted">Demo (In Review)</span>
+  </div>
+  <h2>Overview</h2>
+  <p>All Star Legions 2 is a tower-defense strategy game. You choose a race and a roster of units and heroes, place and upgrade them along the lanes of a map, and hold your castle against waves of enemies that come from one or more directions. Play the campaign and map challenges on your own, or team up with friends in online co-op for up to four players. The game is available in ten languages.</p>
+  <h2>Online features</h2>
+  <p>Co-op uses lobbies and peer-to-peer connections provided by Epic Online Services (Epic Games Store build) or Steam (Steam build). Inviting friends uses your platform friends list. See the privacy policy for exactly what data is involved.</p>
+  <h2>Links</h2>
+  <ul>
+    <li>Epic Games Store: <a href="https://store.epicgames.com/p/all-star-legions-2-4d8ded" target="_blank" rel="noopener">All Star Legions 2 (Wishlist / Coming Soon)</a></li>
+    <li><a href="/allstar-legions2/privacy/">Privacy Policy</a></li>
+    <li>Support: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></li>
+  </ul>
+  <footer>&copy; Joonin Studio</footer>
+</div>
+
+<div data-lang="ko">
+  <img class="icon" src="/allstar-legions2/icon.png" alt="올스타 리전즈 2 아이콘" width="128" height="128">
+  <h1>올스타 리전즈 2 (All Star Legions 2)</h1>
+  <p><strong>배급 / 개발:</strong> 주닌 스튜디오 (Joonin Studio)<br>
+  <strong>장르:</strong> 타워 디펜스 / 실시간 전략, 싱글플레이 및 온라인 협동<br>
+  <strong>플랫폼:</strong> Windows (Epic Games Store, Steam)<br>
+  <strong>출시 상태:</strong> 얼리 액세스 &ndash; 2027년 2월 2일 출시 예정 (USD 9.99)</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://store.epicgames.com/p/all-star-legions-2-4d8ded" target="_blank" rel="noopener">Epic Games Store에서 찜하기</a>
+    <span class="btn btn-muted">데모 (심사 중)</span>
+  </div>
+  <h2>게임 소개</h2>
+  <p>올스타 리전즈 2는 종족과 유닛·영웅 조합을 선택해 맵의 길목에 배치하고 강화하며, 사방에서 몰려오는 적의 웨이브로부터 성을 지키는 타워 디펜스 전략 게임입니다. 캠페인과 맵 도전을 혼자 즐기거나, 최대 4인 온라인 협동 모드로 친구들과 함께 플레이할 수 있습니다. 10개 언어를 지원합니다.</p>
+  <h2>온라인 기능</h2>
+  <p>온라인 협동은 Epic Online Services(Epic Games Store 빌드) 또는 Steam(Steam 빌드)의 로비와 P2P 연결을 사용합니다. 친구 초대는 각 플랫폼의 친구 목록을 사용합니다. 자세한 데이터 처리 내용은 개인정보 처리방침을 확인해 주세요.</p>
+  <h2>링크</h2>
+  <ul>
+    <li>Epic Games Store: <a href="https://store.epicgames.com/p/all-star-legions-2-4d8ded" target="_blank" rel="noopener">All Star Legions 2 (찜하기 / 출시 예정)</a></li>
+    <li><a href="/allstar-legions2/privacy/">개인정보 처리방침 (Privacy Policy)</a></li>
+    <li>문의 및 지원: <a href="mailto:joafin19@gmail.com">joafin19@gmail.com</a></li>
+  </ul>
+  <footer>&copy; 주닌 스튜디오</footer>
+</div>
+
+<script>
+  function setLang(lang) {
+    localStorage.setItem('joonin_lang', lang);
+    document.documentElement.setAttribute('data-active-lang', lang);
+    document.documentElement.lang = lang;
+    document.title = lang === 'ko' ? '올스타 리전즈 2 - 주닌 스튜디오' : 'All Star Legions 2 - Joonin Studio';
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+  }
+  setLang(document.documentElement.getAttribute('data-active-lang') || 'en');
+</script>
+</body>
+</html>
